@@ -2,70 +2,92 @@
 import MainLayout from '../../layouts/MainLayout.astro';
 import { getCollection, render } from 'astro:content';
 
-const base = import.meta.env.BASE_URL;
-
 export async function getStaticPaths() {
-  const projects = await getCollection('projects');
+  const projects = (await getCollection('projects')).sort(
+    (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
+  );
 
-  return projects.map((project) => ({
+  return projects.map((project, index) => ({
     params: { slug: project.id },
-    props: { project },
+    props: {
+      project,
+      prevProject: projects[index + 1] ?? null,
+      nextProject: projects[index - 1] ?? null,
+    },
   }));
 }
 
-const { project } = Astro.props;
-
+const { project, prevProject, nextProject } = Astro.props;
 const { Content, headings } = await render(project);
+const base = import.meta.env.BASE_URL;
+
+const tocHeadings = headings.filter((h) => h.depth === 2 || h.depth === 3);
 ---
 
 <MainLayout
   title={`${project.data.title} — Ibrahim Hafizhan Witsqa`}
+  description={project.data.description}
 >
+  <a class="back-link" href={`${base}projects/`}>← Back to Projects</a>
+
+  <header class="case-header">
+    <p class="eyebrow">
+      {project.data.category} ·{' '}
+      {project.data.date.toLocaleDateString('en-US', {
+        year: 'numeric',
+        month: 'long',
+      })}
+    </p>
+
+    <h1>{project.data.title}</h1>
+    <p class="case-lead">{project.data.description}</p>
+
+    <div class="tags">
+      {project.data.technologies.map((tech) => (
+        <span class="tag">{tech}</span>
+      ))}
+    </div>
+  </header>
+
   <div class="project-layout">
     <article class="article">
-      <p class="eyebrow">
-        {project.data.category} / {project.data.date.getFullYear()}
-      </p>
-
-      <h1>{project.data.title}</h1>
-
-      <p class="hero-description">
-        {project.data.description}
-      </p>
-
-      <div class="tags">
-        {project.data.technologies.map((tech) => (
-          <span class="tag">{tech}</span>
-        ))}
-      </div>
-
-      <hr
-        style="border:0;border-top:1px solid var(--border);margin:36px 0;"
-      />
-
       <Content />
     </article>
 
-    <aside class="toc">
-      <strong>On this page</strong>
-
-      {headings
-        .filter(
-          (heading) =>
-            heading.depth === 2 || heading.depth === 3
-        )
-        .map((heading) => (
+    {tocHeadings.length > 0 && (
+      <aside class="toc" aria-label="Table of contents">
+        <div class="col-label">On This Page</div>
+        {tocHeadings.map((heading) => (
           <a
             href={`#${heading.slug}`}
-            style={
-              heading.depth === 3
-                ? 'padding-left:12px'
-                : ''
-            }
+            class={heading.depth === 3 ? 'toc-sub' : ''}
           >
             {heading.text}
           </a>
         ))}
-    </aside>
+      </aside>
+    )}
   </div>
+
+  {(prevProject || nextProject) && (
+    <nav class="case-nav" aria-label="More projects">
+      {prevProject ? (
+        <a class="case-nav-card" href={`${base}projects/${prevProject.id}/`}>
+          <span class="eyebrow">← Previous</span>
+          <strong>{prevProject.data.title}</strong>
+        </a>
+      ) : (
+        <div />
+      )}
+
+      {nextProject ? (
+        <a class="case-nav-card case-nav-next" href={`${base}projects/${nextProject.id}/`}>
+          <span class="eyebrow">Next →</span>
+          <strong>{nextProject.data.title}</strong>
+        </a>
+      ) : (
+        <div />
+      )}
+    </nav>
+  )}
 </MainLayout>
