@@ -1,0 +1,71 @@
+---
+import MainLayout from '../../layouts/MainLayout.astro';
+import { getCollection, render } from 'astro:content';
+
+const base = import.meta.env.BASE_URL;
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects');
+
+  return projects.map((project) => ({
+    params: { slug: project.id },
+    props: { project },
+  }));
+}
+
+const { project } = Astro.props;
+
+const { Content, headings } = await render(project);
+---
+
+<MainLayout
+  title={`${project.data.title} — Ibrahim Hafizhan Witsqa`}
+>
+  <div class="project-layout">
+    <article class="article">
+      <p class="eyebrow">
+        {project.data.category} / {project.data.date.getFullYear()}
+      </p>
+
+      <h1>{project.data.title}</h1>
+
+      <p class="hero-description">
+        {project.data.description}
+      </p>
+
+      <div class="tags">
+        {project.data.technologies.map((tech) => (
+          <span class="tag">{tech}</span>
+        ))}
+      </div>
+
+      <hr
+        style="border:0;border-top:1px solid var(--border);margin:36px 0;"
+      />
+
+      <Content />
+    </article>
+
+    <aside class="toc">
+      <strong>On this page</strong>
+
+      {headings
+        .filter(
+          (heading) =>
+            heading.depth === 2 || heading.depth === 3
+        )
+        .map((heading) => (
+          <a
+            href={`#${heading.slug}`}
+            style={
+              heading.depth === 3
+                ? 'padding-left:12px'
+                : ''
+            }
+          >
+            {heading.text}
+          </a>
+        ))}
+    </aside>
+  </div>
+</MainLayout>
