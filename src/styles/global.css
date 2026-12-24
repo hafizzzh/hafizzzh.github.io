@@ -34,6 +34,12 @@ a:hover {
   color: var(--muted);
 }
 
+p {
+  color: #555;
+  text-align: justify;
+  text-justify: inter-word;
+}
+
 .site-header,
 .site-footer {
   max-width: var(--content-width);
@@ -105,6 +111,7 @@ p {
   max-width: 650px;
   font-size: 17px;
   color: #666;
+  text-align: left;
 }
 
 .social-links,
@@ -221,6 +228,16 @@ p {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 7px;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  overflow-x: auto;
+}
+
+.mermaid svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
 }
 
 @media (max-width: 760px) {
@@ -252,5 +269,51 @@ p {
     padding: 20px 22px;
     gap: 12px;
     flex-wrap: wrap;
+  }
+}
+
+.hero-profile {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 32px;
+  align-items: center;
+  margin-top: 24px;
+}
+
+.profile-photo {
+  width: 180px;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  min-height: 0;
+  object-fit: cover;
+  border-radius: 50%;
+  display: block;
+}
+
+.hero-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+@media (max-width: 600px) {
+  .hero-profile {
+    grid-template-columns: 110px 1fr;
+    gap: 18px;
+  }
+
+  .profile-photo {
+    width: 110px;
+    height: 110px; /* ensures circle stays 1:1 */
+  }
+}
+
+@media (max-width: 432px) {
+  .hero-profile {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-photo {
+    display: none;
   }
 }

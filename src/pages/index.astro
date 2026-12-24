@@ -16,16 +16,26 @@ const featured = projects
 
 <MainLayout
   title="Ibrahim Hafizhan Witsqa — Portfolio"
-  description="Technical Product Manager, Business Analyst and ERP Functional."
+  description="ERP Functional and Business Analyst."
 >
   <section class="hero">
     <p class="eyebrow">Portfolio / 2026</p>
 
-    <h1>Ibrahim Hafizhan Witsqa</h1>
+    <div class="hero-profile">
+      <img
+        src="/images/profile.png"
+        alt="Ibrahim Hafizhan Witsqa"
+        class="profile-photo"
+      />
 
-    <p class="eyebrow">
-      Technical Product Manager · Business Analyst · ERP Functional
-    </p>
+      <div class="hero-content">
+        <h1>Ibrahim Hafizhan Witsqa</h1>
+
+        <p class="eyebrow">
+          ERP Functional · Business Analyst
+        </p>
+      </div>
+    </div>
 
     <p class="hero-description">
       I bridge engineering, business analysis, and operations to build
@@ -56,6 +66,19 @@ const featured = projects
   </section>
 
   <section>
+    <h2>Background</h2>
+
+    <p>
+      Bachelor of Computer Science, Universitas Airlangga.
+    </p>
+
+    <p>
+      Interested in product strategy, enterprise systems,
+      process improvement, and technology-enabled operations.
+    </p>
+  </section>
+
+  <section>
     <div class="section-heading">
       <h2>Selected Projects</h2>
       <a href={`${base}projects/`}>View all →</a>
@@ -83,18 +106,5 @@ const featured = projects
         </a>
       ))}
     </div>
-  </section>
-
-  <section>
-    <h2>Background</h2>
-
-    <p>
-      Bachelor of Computer Science, Universitas Airlangga.
-    </p>
-
-    <p>
-      Interested in product strategy, enterprise systems,
-      process improvement, and technology-enabled operations.
-    </p>
   </section>
 </MainLayout>
