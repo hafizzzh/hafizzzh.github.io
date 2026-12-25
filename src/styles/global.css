@@ -38,6 +38,7 @@ a {
 p {
   color: var(--muted);
   margin: 0 0 12px;
+  text-align: justify;
 }
 
 /* Header & Navigation */
@@ -185,13 +186,22 @@ h2 {
 }
 
 .hero-description {
+  text-align: left;
   max-width: 720px;
   font-size: 15px;
   color: var(--muted);
   margin: 0;
 }
 
-@media (max-width: 600px) {
+@media (max-width: 760px) {
+  p,
+  .hero-description {
+    text-align: justify;
+    text-justify: inter-word;
+  }
+}
+
+@media (max-width: 480px) {
   .hero-profile {
     grid-template-columns: 1fr;
     justify-items: center;
@@ -208,10 +218,7 @@ h2 {
   .hero-content {
     align-items: center;
   }
-
-  .hero-description{
-    text-align: justify;
-  }
+  
 }
 
 .action-links {
