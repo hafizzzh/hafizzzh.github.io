@@ -8,10 +8,14 @@ interface Props {
 
 const {
   title = 'Ibrahim Hafizhan Witsqa',
-  description = 'ERP Functional | Business Analyst',
+  description = 'Business Analyst | ERP Functional',
 } = Astro.props;
 
 const base = import.meta.env.BASE_URL;
+const currentPath = Astro.url.pathname;
+
+const isHome = currentPath === base || currentPath === `${base}index.html`;
+const isProjects = currentPath.startsWith(`${base}projects`);
 ---
 
 <!doctype html>
@@ -26,17 +30,28 @@ const base = import.meta.env.BASE_URL;
 
   <body>
     <header class="site-header">
-      <a class="brand" href={base}>HAFIZ</a>
+      <div class="site-header-inner">
+        <a class="brand" href={base}>HAFIZ</a>
 
-      <nav>
-        <a href={base}>Home</a>
-        <a href={`${base}projects/`}>Projects</a>
-      </nav>
+        <nav>
+          <a href={base} class={isHome ? 'active' : ''}>Home</a>
+          <a href={`${base}projects/`} class={isProjects ? 'active' : ''}>Projects</a>
+        </nav>
+      </div>
     </header>
 
     <main>
       <slot />
     </main>
+
+    <section class="footer-cta">
+      <p class="footer-cta-title">
+        Have an ERP, workflow, or business process challenge? Let's build together.
+      </p>
+      <p class="footer-cta-sub">
+        <a href="mailto:hafizhanibrahim@gmail.com">hafizhanibrahim@gmail.com</a> · Jakarta, Indonesia
+      </p>
+    </section>
 
     <footer class="site-footer">
       <p>© {new Date().getFullYear()} Ibrahim Hafizhan Witsqa.</p>
@@ -61,10 +76,7 @@ const base = import.meta.env.BASE_URL;
         container.className = 'mermaid';
         container.textContent = block.textContent ?? '';
 
-        const pre = block.tagName === 'PRE'
-          ? block
-          : block.parentElement;
-
+        const pre = block.tagName === 'PRE' ? block : block.parentElement;
         if (pre) {
           pre.replaceWith(container);
         }

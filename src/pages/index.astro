@@ -8,15 +8,12 @@ const projects = await getCollection('projects');
 
 const featured = projects
   .filter((project) => project.data.featured)
-  .sort(
-    (a, b) =>
-      b.data.date.valueOf() - a.data.date.valueOf()
-  );
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 ---
 
 <MainLayout
   title="Ibrahim Hafizhan Witsqa — Portfolio"
-  description="ERP Functional and Business Analyst."
+  description="Business Analyst · ERP Functional"
 >
   <section class="hero">
     <p class="eyebrow">Portfolio / 2026</p>
@@ -30,81 +27,208 @@ const featured = projects
 
       <div class="hero-content">
         <h1>Ibrahim Hafizhan Witsqa</h1>
-
-        <p class="eyebrow">
-          ERP Functional · Business Analyst
-        </p>
+        <p class="eyebrow">Business Analyst · ERP Functional</p>
       </div>
     </div>
 
-    <p class="hero-description">
-      I bridge engineering, business analysis, and operations to build
-      practical digital solutions. My experience spans ERP ecosystems,
-      technical product documentation, API integrations, data modeling,
-      analytics, and workflow automation.
-    </p>
+    <div class="hero-body">
+      <p class="hero-description">
+        I bridge engineering, business analysis, and operations to build practical digital solutions. My experience spans ERP ecosystems, technical product documentation, API integrations, data modeling, analytics, and workflow automation.  
+      </p>
 
-    <div class="social-links">
-      <a href="mailto:hafizhanibrahim@gmail.com">Email ↗</a>
-
-      <a
-        href="https://www.linkedin.com/in/hafizhanibrahim/"
-        target="_blank"
-        rel="noreferrer"
-      >
-        LinkedIn ↗
-      </a>
-
-      <a
-        href="https://github.com/hafizzzh"
-        target="_blank"
-        rel="noreferrer"
-      >
-        GitHub ↗
-      </a>
+      <div class="action-links">
+        <a class="btn btn-primary" href="mailto:hafizhanibrahim@gmail.com">Contact Me ↗</a>
+        <a class="btn" href="https://www.linkedin.com/in/hafizhanibrahim/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+        <a class="btn" href="https://github.com/hafizzzh" target="_blank" rel="noreferrer">GitHub ↗</a>
+      </div>
     </div>
   </section>
 
-  <section>
-    <h2>Background</h2>
-
-    <p>
-      Bachelor of Computer Science, Universitas Airlangga.
-    </p>
-
-    <p>
-      Interested in product strategy, enterprise systems,
-      process improvement, and technology-enabled operations.
-    </p>
-  </section>
-
-  <section>
+  <!-- 01 / Top Projects -->
+  <section class="section">
     <div class="section-heading">
-      <h2>Selected Projects</h2>
-      <a href={`${base}projects/`}>View all →</a>
+      <h2><span class="section-num">01 /</span>Top Projects</h2>
+      <a class="text-link" href={`${base}projects/`}>View all →</a>
     </div>
 
     <div class="project-list">
       {featured.map((project) => (
-        <a
-          class="project-card"
-          href={`${base}projects/${project.id}/`}
-        >
-          <p class="project-meta">
-            {project.data.category} · {project.data.date.getFullYear()}
-          </p>
+        <a class="project-card" href={`${base}projects/${project.id}/`}>
+          <div class="project-thumb" aria-hidden="true">
+            <svg width="72" height="36" viewBox="0 0 72 36" fill="none" stroke="currentColor" stroke-width="1.5">
+              <rect x="2" y="10" width="18" height="16" rx="2" />
+              <rect x="27" y="4" width="18" height="12" rx="2" />
+              <rect x="27" y="20" width="18" height="12" rx="2" />
+              <rect x="52" y="10" width="18" height="16" rx="2" />
+              <path d="M20 18H27M45 10H52M45 26H52" />
+            </svg>
+            <span class="project-thumb-label">[{project.data.category}]</span>
+          </div>
 
-          <h3>{project.data.title}</h3>
-
-          <p>{project.data.description}</p>
-
-          <div class="tags">
-            {project.data.technologies.map((tech) => (
-              <span class="tag">{tech}</span>
-            ))}
+          <div>
+            <p class="project-meta">
+              {project.data.category} · {project.data.date.getFullYear()}
+            </p>
+            <h3>{project.data.title}</h3>
+            <p>{project.data.description}</p>
+            <div class="tags">
+              {project.data.technologies.map((tech) => (
+                <span class="tag">{tech}</span>
+              ))}
+            </div>
           </div>
         </a>
       ))}
+    </div>
+  </section>
+
+  <!-- 02 / Capabilities -->
+  <section class="section">
+    <div class="section-heading">
+      <h2><span class="section-num">02 /</span>SKILLS</h2>
+    </div>
+
+    <div class="capabilities-grid">
+      <div class="capability-box">
+        <div class="col-label">Product &amp; Business Systems</div>
+        <div class="tags">
+          <span class="tag">Product Requirements</span>
+          <span class="tag">PRD Authoring</span>
+          <span class="tag">System Requirements</span>
+          <span class="tag">End-to-End Process Design</span>
+          <span class="tag">Cross-Module Analysis</span>
+          <span class="tag">UAT</span>
+          <span class="tag">Business Process Improvement</span>
+        </div>
+      </div>
+
+      <div class="capability-box">
+        <div class="col-label">ERP</div>
+        <div class="tags">
+          <span class="tag">Odoo</span>
+          <span class="tag">ERP Workflow Design</span>
+          <span class="tag">Odoo Data Models</span>
+          <span class="tag">Access Rights &amp; Role Management</span>
+        </div>
+      </div>
+
+      <div class="capability-box">
+        <div class="col-label">QA Automation</div>
+        <div class="tags">
+          <span class="tag">Playwright</span>
+          <span class="tag">Cypress</span>
+          <span class="tag">GitHub Actions CI/CD</span>
+          <span class="tag">End-to-End Testing</span>
+          <span class="tag">Regression Testing</span>
+        </div>
+      </div>
+
+      <div class="capability-box">
+        <div class="col-label">Programming &amp; Data</div>
+        <div class="tags">
+          <span class="tag">Python</span>
+          <span class="tag">JavaScript</span>
+          <span class="tag">TypeScript</span>
+          <span class="tag">SQL</span>
+          <span class="tag">Google Apps Script</span>
+          <span class="tag">R</span>
+        </div>
+      </div>
+
+      <div class="capability-box">
+        <div class="col-label">Integration &amp; APIs</div>
+        <div class="tags">
+          <span class="tag">REST</span>
+          <span class="tag">JSON-RPC</span>
+          <span class="tag">GraphQL</span>
+          <span class="tag">Webhooks</span>
+          <span class="tag">Notion API</span>
+          <span class="tag">Google Workspace APIs</span>
+          <span class="tag">Monday.com API</span>
+        </div>
+      </div>
+
+      <div class="capability-box">
+        <div class="col-label">Tools</div>
+        <div class="tags">
+          <span class="tag">Jira</span>
+          <span class="tag">GitHub</span>
+          <span class="tag">Notion</span>
+          <span class="tag">Tableau</span>
+          <span class="tag">Monday.com</span>
+          <span class="tag">Google Colab</span>
+          <span class="tag">Postman</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 / Background -->
+  <section class="section">
+    <div class="section-heading">
+      <h2><span class="section-num">03 /</span>Background</h2>
+    </div>
+
+    <div class="two-col">
+    <div>
+        <div class="col-label">EDUCATION</div>
+        <p class="edu-title">Bachelor of Computer</p>
+        <p class="edu-sub">Universitas Airlangga · 2019</p>
+        <ul class="bullet-list">
+          <li>Enrolled in Information System program</li>
+          <li>GPA: 3.45</li>
+          <li>
+            Thesis: Diabetes Mellitus Classification Using Support Vector
+            Machine Based on Forward Selection with Class Imbalance Handling.
+          </li>
+          <li>
+            Publication: Security Aspect in Software Testing Perspective: A
+            Systematic Literature Review. Journal of Information Systems
+            Engineering and Business Intelligence, 9(1), 95–107.{' '}
+            <a
+              href="https://doi.org/10.20473/jisebi.9.1.95-107"
+              target="_blank"
+              rel="noreferrer"
+            >
+              https://doi.org/10.20473/jisebi.9.1.95-107
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="col-label">EXPERIENCE</div>
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-date">Nov 2026 - Present</div>
+            <p class="timeline-role">Odoo Functional · Kozystay</p>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-date">Dec 2024 - Sep 2026</div>
+            <p class="timeline-role">Associate Product Manager &amp; QA Engineer · McEasy</p>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-date">Apr 2024 - Nov 2024</div>
+            <p class="timeline-role">Quality Assurance Engineer · McEasy</p>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-date">Mar 2023 - Dec 2023</div>
+            <p class="timeline-role">System Automation Implementor · SuperApp</p>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-date">Oct 2022 - Mar 2023</div>
+            <p class="timeline-role">Product Manager · KawanBantu</p>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-date">Sep 2022 - Dec 2022</div>
+            <p class="timeline-role">Product Management Intern · Imperial Healthtech</p>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-date">Mar 2022 - Jun 2022</div>
+            <p class="timeline-role">Project Management Intern · Sagara Technology</p>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 </MainLayout>
