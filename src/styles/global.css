@@ -47,6 +47,7 @@ p {
   top: 0;
   z-index: 50;
   width: 100%;
+  height: 68px;
   background: rgba(255, 255, 255, 0.96);
   backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--border-subtle);
@@ -54,11 +55,43 @@ p {
 
 .site-header-inner {
   max-width: var(--content-width);
+  height: 100%;
   margin: 0 auto;
-  padding: 18px 28px;
+  padding: 0 28px;
   display: flex;
   justify-content: space-between;
   align-items: center;
+}
+
+/* Section Headers (Sticky below header) */
+.section-heading {
+  position: sticky;
+  top: 68px;
+  z-index: 40;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  background: #ffffff;
+  border-bottom: 1px solid var(--border-subtle);
+  padding-top: 12px;
+  padding-bottom: 12px;
+  margin-bottom: 24px;
+}
+
+/* Keep TOC & article headings clear of sticky bar */
+.article h2,
+.article h3 {
+  scroll-margin-top: 128px;
+  margin-top: 36px;
+  margin-bottom: 12px;
+}
+
+.toc {
+  position: sticky;
+  top: 128px;
+  border-left: 1px solid var(--border-subtle);
+  padding-left: 18px;
+  font-size: 12px;
 }
 
 .brand {
@@ -695,6 +728,72 @@ h2 {
     gap: 8px;
     text-align: center;
   }
+}
+/* Timeline (Experience) */
+.timeline {
+  --track-x: 10px;
+  --dot-size: 10px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding-left: 28px;
+  border-left: 0; /* kills any leftover border line */
+}
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  top: 6px;
+  bottom: 6px;
+  left: calc(var(--track-x) - 0.5px); /* 1px line centered on 10px */
+  width: 1px;
+  background: var(--border-subtle);
+}
+
+.timeline-item {
+  position: relative;
+  padding-left: 0;
+  border-left: 0;
+}
+
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  top: 4px;
+  left: calc(-28px + var(--track-x) - var(--dot-size) / 2); /* centers 10px dot on 10px */
+  width: var(--dot-size);
+  height: var(--dot-size);
+  border-radius: 50%;
+  background: #ffffff;
+  border: 1.5px solid var(--ink);
+  box-sizing: border-box;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.timeline-item:first-child::before {
+  background: var(--ink);
+}
+
+.timeline-item:hover::before,
+.timeline-item:focus-within::before,
+.timeline-item.is-in-view::before {
+  transform: scale(1.2);
+}
+
+.timeline-date {
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  opacity: 0.75;
+}
+
+.timeline-role {
+  margin: 2px 0 0;
+  overflow-wrap: anywhere;
+}
+
+.timeline-item.is-in-view::before {
+  transform: scale(1.2);
 }
 
 @media (max-width: 480px) {
