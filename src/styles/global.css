@@ -375,10 +375,16 @@ h2 {
 
 /* Project Cards (Horizontal with Visual Anchor) */
 .filter-bar {
+  position: sticky;
+  top: 68px; /* matches .site-header height */
+  z-index: 40;
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin: 24px 0;
+  margin: 12px 0;
+  padding: 12px 0;
+  background: #ffffff;
+  /* border-bottom: 1px solid var(--border-subtle); */
 }
 
 .filter-pill {
