@@ -41,14 +41,24 @@ p {
 }
 
 /* Header & Navigation */
+/* Header & Navigation */
 .site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.site-header-inner {
   max-width: var(--content-width);
   margin: 0 auto;
-  padding: 20px 28px;
+  padding: 18px 28px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  border-bottom: 1px solid var(--border-subtle);
 }
 
 .brand {
