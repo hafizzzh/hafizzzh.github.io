@@ -183,13 +183,24 @@ h2 {
 
 @media (max-width: 600px) {
   .hero-profile {
-    grid-template-columns: 84px 1fr;
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
     gap: 16px;
   }
 
   .profile-photo {
-    width: 84px;
-    height: 84px;
+    width: 104px;
+    height: 104px;
+    margin: 0 auto;
+  }
+
+  .hero-content {
+    align-items: center;
+  }
+
+  .hero-description{
+    text-align: justify;
   }
 }
 
