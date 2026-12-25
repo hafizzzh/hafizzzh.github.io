@@ -7,7 +7,7 @@ technologies:
   - Python
   - REST API
   - CSV
-featured: true
+featured: false
 ---
 
 ## Overview

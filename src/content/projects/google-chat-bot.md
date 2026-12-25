@@ -8,7 +8,7 @@ technologies:
   - Google Apps Script
   - Google Sheets
   - Google Chat API
-featured: true
+featured: false
 ---
 
 ## Overview

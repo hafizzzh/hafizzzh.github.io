@@ -7,7 +7,7 @@ technologies:
   - Systematic Literature Review
   - Software Testing
   - Software Security
-featured: false
+featured: true
 ---
 
 ## My role
@@ -39,4 +39,4 @@ Awalurahman, H. W., **Witsqa, I. H.**, Raharjana, I. K., & Basori, A. H. (2023).
 - [DOI: 10.20473/jisebi.9.1.95-107](https://doi.org/10.20473/jisebi.9.1.95-107)
 - [Journal article page](https://e-journal.unair.ac.id/JISEBI/article/view/42593)
 - [Full text on ResearchGate](https://www.researchgate.net/publication/370499170_Security_Aspect_in_Software_Testing_Perspective_A_Systematic_Literature_Review)
-- [Notion project notes](https://www.notion.so/276181422e5c819f9901cc1e7fe8fdd4)
+

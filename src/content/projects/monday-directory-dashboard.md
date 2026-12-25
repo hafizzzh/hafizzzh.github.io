@@ -8,7 +8,7 @@ technologies:
   - Monday.com API
   - Tableau
   - Pandas
-featured: true
+featured: false
 ---
 
 ## Overview
