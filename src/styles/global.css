@@ -42,7 +42,6 @@ p {
 }
 
 /* Header & Navigation */
-/* Header & Navigation */
 .site-header {
   position: sticky;
   top: 0;
@@ -157,7 +156,6 @@ h2 {
   padding-bottom: 16px;
 }
 
-/* Stacked Hero */
 .hero-profile {
   display: grid;
   grid-template-columns: 120px 1fr;
@@ -191,34 +189,6 @@ h2 {
   font-size: 15px;
   color: var(--muted);
   margin: 0;
-}
-
-@media (max-width: 760px) {
-  p,
-  .hero-description {
-    text-align: justify;
-    text-justify: inter-word;
-  }
-}
-
-@media (max-width: 480px) {
-  .hero-profile {
-    grid-template-columns: 1fr;
-    justify-items: center;
-    text-align: center;
-    gap: 16px;
-  }
-
-  .profile-photo {
-    width: 104px;
-    height: 104px;
-    margin: 0 auto;
-  }
-
-  .hero-content {
-    align-items: center;
-  }
-  
 }
 
 .action-links {
@@ -258,7 +228,7 @@ h2 {
   color: #ffffff;
 }
 
-/* 01 / Background & Timeline (2-Column) */
+/* Background & Timeline (2-Column) */
 .two-col {
   display: grid;
   grid-template-columns: 1fr 1.2fr;
@@ -340,7 +310,7 @@ h2 {
   margin-bottom: 6px;
 }
 
-/* 02 / Capabilities (3-Column Grid) */
+/* Capabilities (3-Column Grid) */
 .capabilities-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -370,7 +340,7 @@ h2 {
   color: var(--ink);
 }
 
-/* 03 / Project Cards (Horizontal with Visual Anchor) */
+/* Project Cards (Horizontal with Visual Anchor) */
 .filter-bar {
   display: flex;
   flex-wrap: wrap;
@@ -467,12 +437,16 @@ h2 {
   border-bottom: 1px solid var(--border-subtle);
 }
 
-/* Footer CTA */
+/* Footer CTA & Footer */
 .footer-cta {
   text-align: center;
   padding: 40px 28px;
   background: var(--surface);
   border-top: 1px solid var(--border-subtle);
+}
+
+.footer-cta p {
+  text-align: center;
 }
 
 .footer-cta-title {
@@ -498,6 +472,10 @@ h2 {
   font-size: 12px;
 }
 
+.site-footer p {
+  margin: 0;
+}
+
 /* Article & Mermaid (Project Detail Pages) */
 .project-layout {
   display: grid;
@@ -513,7 +491,7 @@ h2 {
 
 .article h2,
 .article h3 {
-  scroll-margin-top: 28px;
+  scroll-margin-top: 88px;
   margin-top: 36px;
   margin-bottom: 12px;
 }
@@ -553,7 +531,7 @@ h2 {
 
 .toc {
   position: sticky;
-  top: 28px;
+  top: 88px;
   border-left: 1px solid var(--border-subtle);
   padding-left: 18px;
   font-size: 12px;
@@ -585,68 +563,6 @@ h2 {
   display: block;
   max-width: 100%;
   height: auto;
-}
-
-/* Responsive */
-@media (max-width: 760px) {
-  .two-col,
-  .capabilities-grid,
-  .project-card,
-  .project-layout {
-    grid-template-columns: 1fr;
-    gap: 24px;
-  }
-
-  .hero-profile {
-    grid-template-columns: 100px 1fr;
-    gap: 20px;
-  }
-
-  .profile-photo {
-    width: 100px;
-    height: 100px;
-  }
-
-  .resume-header {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
-  .toc {
-    position: static;
-    order: -1;
-  }
-
-  .site-footer {
-    flex-direction: column;
-    gap: 8px;
-    text-align: center;
-  }
-}
-
-@media (max-width: 480px) {
-  .hero-profile {
-    grid-template-columns: 1fr;
-  }
-}
-
-/* Print Styles for Resume */
-@media print {
-  .site-header,
-  .footer-cta,
-  .site-footer,
-  .no-print {
-    display: none !important;
-  }
-
-  main {
-    padding: 0;
-    max-width: 100%;
-  }
-
-  .capability-box {
-    border-style: solid;
-  }
 }
 
 /* Case Study Page */
@@ -726,12 +642,95 @@ h2 {
   text-align: right;
 }
 
+/* Responsive */
 @media (max-width: 760px) {
+  p,
+  .hero-description {
+    text-align: justify;
+    text-justify: inter-word;
+  }
+
+  .footer-cta p {
+    text-align: center;
+  }
+
+  .two-col,
+  .capabilities-grid,
+  .project-card,
+  .project-layout {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .hero-profile {
+    grid-template-columns: 100px 1fr;
+    gap: 20px;
+  }
+
+  .profile-photo {
+    width: 100px;
+    height: 100px;
+  }
+
+  .resume-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .toc {
+    position: static;
+    order: -1;
+  }
+
   .case-nav {
     grid-template-columns: 1fr;
   }
 
   .case-nav-next {
     text-align: left;
+  }
+
+  .site-footer {
+    flex-direction: column;
+    gap: 8px;
+    text-align: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-profile {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+    gap: 16px;
+  }
+
+  .profile-photo {
+    width: 104px;
+    height: 104px;
+    margin: 0 auto;
+  }
+
+  .hero-content {
+    align-items: center;
+  }
+}
+
+/* Print Styles for Resume */
+@media print {
+  .site-header,
+  .footer-cta,
+  .site-footer,
+  .no-print {
+    display: none !important;
+  }
+
+  main {
+    padding: 0;
+    max-width: 100%;
+  }
+
+  .capability-box {
+    border-style: solid;
   }
 }
