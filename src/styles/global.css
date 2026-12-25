@@ -606,10 +606,18 @@ h2 {
 
 /* Case Study Page */
 .back-link {
-  display: inline-block;
+  position: sticky;
+  top: 68px; /* matches .site-header height */
+  z-index: 40;
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
   font-size: 13px;
   color: var(--muted);
-  margin-bottom: 24px;
+  background: #ffffff;
+  border-bottom: 1px solid var(--border-subtle);
+  padding: 12px 0;
+  margin-bottom: 12px;
 }
 
 .back-link:hover {
