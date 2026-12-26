@@ -1,43 +1,41 @@
-# Astro Starter Kit: Minimal
+# Ibrahim Hafizhan Witsqa — Portfolio
 
-```sh
-npm create astro@latest -- --template minimal
-```
+Welcome to the source repository of my personal professional portfolio.
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+This portfolio showcases my professional background, selected projects, and experience across business analysis, ERP functional consulting, engineering, and business operations.
 
-## 🚀 Project Structure
+## About This Portfolio
 
-Inside of your Astro project, you'll see the following folders and files:
+I use this space to document and present:
 
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
+- **Professional Experience** — My career journey and responsibilities.
+- **Projects & Case Studies** — Practical solutions, implementations, and digital initiatives.
+- **Technical Expertise** — ERP systems, business analysis, process improvement, and digital tools.
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+## Tech Stack
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+- Astro
+- Markdown
+- HTML & CSS
+- JavaScript
+- Cloudflare Pages
+- GitHub
 
-Any static assets, like images, can be placed in the `public/` directory.
+## Development & Deployment
 
-## 🧞 Commands
+This repository follows a staging-to-production workflow:
 
-All commands are run from the root of the project, from a terminal:
+1. Changes are developed through dedicated Git branches.
+2. Cloudflare Pages provides staging previews.
+3. Changes are reviewed through GitHub Pull Requests.
+4. Approved changes are merged into the production branch.
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+## Repository Purpose
 
-## 👀 Want to learn more?
+This repository serves as the source code and content management space for my personal portfolio.
 
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+**Portfolio:** [hafizzzh.github.io](https://hafizzzh.github.io)
+
+---
+
+© 2026 Ibrahim Hafizhan Witsqa. All rights reserved.
